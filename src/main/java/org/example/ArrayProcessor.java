@@ -3,14 +3,6 @@ package org.example;
 // ArrayProcessor.java
 public class ArrayProcessor {
 
-    /**
-     * Обрабатывает двумерный строковый массив 4x4: преобразует элементы в int и суммирует.
-     *
-     * @param array двумерный строковый массив размером 4x4
-     * @return сумма всех элементов массива
-     * @throws MyArraySizeException если размер массива не 4x4
-     * @throws MyArrayDataException если элемент не может быть преобразован в int
-     */
     public static int processArray(String[][] array) throws MyArraySizeException, MyArrayDataException {
         // Проверка размера массива
         if (array == null || array.length != 4) {
