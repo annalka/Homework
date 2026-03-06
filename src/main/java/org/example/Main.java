@@ -1,35 +1,84 @@
 package org.example;
 
+// Main.java
 public class Main {
     public static void main(String[] args) {
-        Cat cat1 = new Cat("Мурзик");
-        Cat cat2 = new Cat("Барсик");
-        Dog dog1 = new Dog("Бобик");
+        System.out.println("=== ТЕСТ 1: Корректный массив 4x4 ===");
+        testCorrectArray();
 
-        cat1.run(150);  // Мурзик пробежал 150 м.
-        cat1.swim(5);     // Мурзик не умеет плавать!
-        dog1.run(600);   // Бобик не может пробежать 600 м. (максимум 500 м)
-        dog1.swim(8);    // Бобик проплыл 8 м.
+        System.out.println("\n=== ТЕСТ 2: Массив неправильного размера ===");
+        testWrongSizeArray();
 
+        System.out.println("\n=== ТЕСТ 3: Массив с некорректными данными ===");
+        testInvalidDataArray();
 
-        System.out.println("Всего животных: " + Animal.getAnimalCount());
-        System.out.println("Котов: " + Cat.getCatCount());
-        System.out.println("Собак: " + Dog.getDogCount());
+        System.out.println("\n=== ТЕСТ 4: Генерация ArrayIndexOutOfBoundsException ===");
+        generateArrayIndexOutOfBoundsException();
+    }
 
+    private static void testCorrectArray() {
+        String[][] correctArray = {
+                {"1", "2", "3", "4"},
+                {"5", "6", "7", "8"},
+                {"9", "10", "11", "12"},
+                {"13", "14", "15", "16"}
+        };
 
-        Bowl bowl = new Bowl(15);
-        Cat[] cats = {cat1, cat2, new Cat("Васька")};
-
-        for (Cat cat : cats) {
-            cat.eat(bowl, 10);
+        try {
+            int result = ArrayProcessor.processArray(correctArray);
+            System.out.println("Сумма элементов: " + result);
+        } catch (MyArraySizeException | MyArrayDataException e) {
+            System.err.println("Ошибка: " + e.getMessage());
         }
+    }
 
-        System.out.println("\nСостояние сытости котов:");
-        for (Cat cat : cats) {
-            System.out.println(cat.getName() + " сыт: " + cat.isFull());
+    private static void testWrongSizeArray() {
+        String[][] wrongSizeArray = {
+                {"1", "2", "3"},
+                {"4", "5", "6"},
+                {"7", "8", "9"}
+        };
+
+        try {
+            int result = ArrayProcessor.processArray(wrongSizeArray);
+            System.out.println("Сумма элементов: " + result);
+        } catch (MyArraySizeException e) {
+            System.err.println("MyArraySizeException: " + e.getMessage());
+        } catch (MyArrayDataException e) {
+            System.err.println("MyArrayDataException: " + e.getMessage());
         }
+    }
 
-        bowl.addFood(20);
+    private static void testInvalidDataArray() {
+        String[][] invalidDataArray = {
+                {"1", "2", "3", "4"},
+                {"5", "abc", "7", "8"},
+                {"9", "10", "11", "12"},
+                {"13", "14", "15", "16"}
+        };
+
+        try {
+            int result = ArrayProcessor.processArray(invalidDataArray);
+            System.out.println("Сумма элементов: " + result);
+        } catch (MyArraySizeException e) {
+            System.err.println("MyArraySizeException: " + e.getMessage());
+        } catch (MyArrayDataException e) {
+            System.err.println("MyArrayDataException: " + e.getMessage());
+        }
+    }
+
+    private static void generateArrayIndexOutOfBoundsException() {
+        int[] array = {1, 2, 3, 4, 5};
+
+        try {
+            for (int i = 0; i <= array.length; i++) {
+                System.out.println("Элемент " + i + ": " + array[i]);
+            }
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.err.println("Пойман ArrayIndexOutOfBoundsException: " + e.getMessage());
+            System.err.println("Попытка доступа к индексу за пределами массива.");
+        }
     }
 }
+
 
